@@ -53,7 +53,7 @@ function printCountStats(){
   console.log(`Success Count:\t${counter}`);
   console.log(`Error Count:\t${errorCounter}`);
   if ((counter > 0 ) || (errorCounter > 0)){
-    errorRate = errorCounter/(errorCounter+counter);
+    errorRate = 100 * errorCounter/(errorCounter+counter);
   }
   console.log(`Error Rate:\t${errorRate.toFixed(2)}%`);
 }
