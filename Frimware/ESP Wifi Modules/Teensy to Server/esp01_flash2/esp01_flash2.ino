@@ -3,9 +3,8 @@
 
 #define Teensy Serial
 
-const char* SSID       = "talhaDumbass";
-const char* PASSWORD   = "safwan12";
-const char* SERVER_URL = "http://192.168.194.51:3002/data";
+const char* SSID       = "Home";
+const char* SERVER_URL = "http://192.168.12.5:3002/data";
 
 WiFiClient wifiClient;
 
@@ -35,20 +34,16 @@ void loop() {
 }
 
 void sendData() {
-  unsigned long currentMillis = millis();
-  
-  if (currentMillis - lastSendTime >= interval) {
-    lastSendTime = currentMillis;
     
-    int    average_rpm    = random(1000, 3000);
-    float  robot_speed    = random(0, 100) + random(0, 100)/100.0; 
-    float  temperature    = random(-10, 40);
-    float  pressure       = random(900, 1100);
-    float  batteryVoltage = random(30, 60) / 10.0; 
-    int    timeValue      = random(1000, 99999);
-    float  gps_latitude   = random(-900, 900) / 10.0;  
-    float  gps_longitude  = random(-1800, 1800) / 10.0;
-    float  gps_altitude   = random(0, 5000) / 10.0;    
+    // int    average_rpm    = random(1000, 3000);
+    // float  robot_speed    = random(0, 100) + random(0, 100)/100.0; 
+    // float  temperature    = random(-10, 40);
+    // float  pressure       = random(900, 1100);
+    // float  batteryVoltage = random(30, 60) / 10.0; 
+    // int    timeValue      = random(1000, 99999);
+    // float  gps_latitude   = random(-900, 900) / 10.0;  
+    // float  gps_longitude  = random(-1800, 1800) / 10.0;
+    // float  gps_altitude   = random(0, 5000) / 10.0;    
     
     // Format: [average_rpm, robot_speed, temperature, pressure, battery_voltage, time, gps_latitude, gps_longitude, gps_altitude ]
 
@@ -63,6 +58,9 @@ void sendData() {
     //                  String(gps_longitude)     + ", " +
     //                  String(gps_altitude)      + "]";
     String payload = readFromSerial();
+    if(payload == ""){
+      return;
+    }
     
     HTTPClient http;
     http.begin(wifiClient, SERVER_URL);
@@ -81,7 +79,6 @@ void sendData() {
       Serial.println(http.errorToString(httpCode));
     }
     http.end();
-  }
 }
 
 String readFromSerial(){
