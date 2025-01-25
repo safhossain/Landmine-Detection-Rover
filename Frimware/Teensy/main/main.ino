@@ -82,7 +82,7 @@ void test(){
   String  jsonData= "[" 
               + String(bmp.temperature) + ", "
               + String(bmp.pressure) + ", "
-              + String(ina219.getBusVoltage_V()) +", \" "
+              + String(ina219.getBusVoltage_V()) +", \""
               + get_time() + "\", \""
               + String(GPS.latitude) + GPS_LAT + "\", \""
               + String(GPS.longitude) + GPS_LON + "\", " 
