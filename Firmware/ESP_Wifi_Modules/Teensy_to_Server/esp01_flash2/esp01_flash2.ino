@@ -9,7 +9,7 @@
 
 const char* SSID        = WIFI_SSID;
 const char* PASSWORD    = WIFI_PASSWORD;
-const char* SERVER_URL  = "http://192.168.248.51:3002/data";
+const char* SERVER_URL  = SERVER_IP;
 
 WiFiClient wifiClient;
 
