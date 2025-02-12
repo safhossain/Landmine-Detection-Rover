@@ -4,8 +4,8 @@
 #define Teensy Serial
 
 /* comment or uncomment based on mode to work with: */
-#define RANDOM_DATA_MODE
-//#define SERIAL_MODE 
+//#define RANDOM_DATA_MODE
+#define SERIAL_MODE
 
 const char* SSID        = WIFI_SSID;
 const char* PASSWORD    = WIFI_PASSWORD;
@@ -41,17 +41,19 @@ void loop() {
 void sendData() {
     String payload;
 
-    #ifdef RANDOM_DATA_MODE
+#ifdef RANDOM_DATA_MODE
       payload = generateRandomData();
       Serial.print("Generated payload: ");
       Serial.println(payload);
-    #else
+#else
       payload = readFromSerial();
-    #endif    
-    
+      if(payload == ""){
+        payload="I have NOTHING!";
+      }
+#endif
     if(payload == ""){
       return;
-    }
+    }    
     
     HTTPClient http;
     http.begin(wifiClient, SERVER_URL);
@@ -85,18 +87,18 @@ String readFromSerial(){
 
 String generateRandomData() {
     int     front_right_motor_rpm = random(1000, 3000);
-    int     front_left_motor_rpm = random(1000, 3000);
-    int     back_right_motor_rpm = random(1000, 3000);
-    int     back_left_motor_rpm = random(1000, 3000);    
-    int     average_rpm    = random(1000, 3000);
-    float   robot_speed    = random(0, 100) + random(0, 100)/100.0; 
-    float   temperature    = random(-10, 40);
-    float   pressure       = random(900, 1100);
-    float   batteryVoltage = random(30, 60) / 10.0; 
-    int     timeValue      = random(1000, 99999);
-    float   gps_latitude   = random(-900, 900) / 10.0;  
-    float   gps_longitude  = random(-1800, 1800) / 10.0;
-    float   gps_altitude   = random(0, 5000) / 10.0;    
+    int     front_left_motor_rpm  = random(1000, 3000);
+    int     back_right_motor_rpm  = random(1000, 3000);
+    int     back_left_motor_rpm   = random(1000, 3000);
+    int     average_rpm           = random(1000, 3000);
+    float   robot_speed           = random(0, 100) + random(0, 100)/100.0; 
+    float   temperature           = random(-10, 40);
+    float   pressure              = random(900, 1100);
+    float   batteryVoltage        = random(30, 60) / 10.0; 
+    int     timeValue             = random(1000, 99999);
+    float   gps_latitude          = random(-900, 900) / 10.0;
+    float   gps_longitude         = random(-1800, 1800) / 10.0;
+    float   gps_altitude          = random(0, 5000) / 10.0;
     
     return "[" +
            String(front_right_motor_rpm)    + ", " +
