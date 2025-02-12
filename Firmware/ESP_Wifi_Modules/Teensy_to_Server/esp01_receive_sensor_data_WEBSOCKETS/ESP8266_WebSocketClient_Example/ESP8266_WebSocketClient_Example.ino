@@ -34,7 +34,12 @@
 ESP8266WiFiMulti WiFiMulti;
 WebSocketsClient webSocket;
 
-#define USE_SSL         false
+#define USE_SSL           false
+
+/* change RANDOM_DATA_MODE to false if reading from serial */
+#define RANDOM_DATA_MODE  true
+ 
+#define Teensy Serial
 
 #if USE_SSL
   // Deprecated echo.websocket.org to be replaced
@@ -54,12 +59,20 @@ void sendTXTMessage(){
   static uint64_t sendTXTMessage_timeout = 0;
   uint64_t now = millis();
 
-  //KH
 #define SEND_INTERVAL         1000L
 
   // sendTXTMessage every SEND_INTERVAL seconds
-  if (now > sendTXTMessage_timeout){  
-    String output = generateRandomData();
+  if (now > sendTXTMessage_timeout){
+
+    String output;
+#if RANDOM_DATA_MODE
+    output = generateRandomData();
+    Serial.print("Generated payload: ");
+    Serial.print(output);
+#else
+    output = readFromSerial();
+#endif
+
     Serial.print("Sending payload: ");
     Serial.println(output);
     // Send event
@@ -205,3 +218,15 @@ String generateRandomData() {
            String(gps_longitude, 6)         + ", " +
            String(gps_altitude, 1)          + "]";
 }
+
+String readFromSerial(){
+  char incomingByte;
+  String jsonMessage;
+  while(Teensy.available()){
+    incomingByte = Teensy.read();
+    jsonMessage += incomingByte;
+    delay(2);
+  }
+  return jsonMessage;
+}
+
