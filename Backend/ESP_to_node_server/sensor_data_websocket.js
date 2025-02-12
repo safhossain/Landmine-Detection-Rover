@@ -1,48 +1,32 @@
 const WebSocket = require('ws');
+const updateAndPrintErrors = require('./error_count_functions');
+
 const PORT = 443;
+const web_socket_server = new WebSocket.Server({ port: PORT });
 
-const wss = new WebSocket.Server({ port: PORT });
 
-let counter = 0;
-let errorCounter = 0;
 
-wss.on('connection', (ws) => {
+web_socket_server.on('connection', (web_socket) => {
   console.log('New client connected!!.');
+  web_socket.on('message', (message) => {    
+    
+    let jsonMessage;
+    try{
+      jsonMessage = JSON.parse(message.toString());
+      updateAndPrintErrors(0);
+    }
+    catch(error){
+      console.error('WebSocket error:', error);
+      updateAndPrintErrors(1);
+      return;
+    }
+    console.log('Received data:', jsonMessage);
 
-  ws.on('message', (message) => {
-    const textMessage = message.toString();
-    console.log('Received data:', textMessage);
-    updateCountStats(0);
-    printCountStats();    
-    // ws.send('Data received.');
+    // web_socket.send("YOOOOOOOOOOOOO")
+
   });
 
-  ws.on('close', () => {
-    console.log('Client disconnected ---');
-  });
-
-  ws.on('error', (error) => {
-    console.error('WebSocket error:', error);
-    updateCountStats(1);
-    printCountStats();
-  });
+  web_socket.on('close', () => {console.log('Client disconnected ---')});
 });
 
 console.log(`WebSocket server listening on port ${PORT}`);
-
-function updateCountStats(type){
-  if (type === 0) {
-    counter++;
-  } else if (type === 1) {
-    counter++;
-    errorCounter++;
-  }
-}
-
-function printCountStats(){
-  console.log(`Success Count:\t${counter}`);
-  console.log(`Error Count:\t${errorCounter}`);
-  let total = counter + errorCounter;
-  let errorRate = total ? 100 * errorCounter / total : 0;
-  console.log(`Error Rate:\t${errorRate.toFixed(2)}%`);
-}
