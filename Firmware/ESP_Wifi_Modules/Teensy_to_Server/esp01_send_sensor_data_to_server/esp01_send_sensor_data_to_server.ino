@@ -4,8 +4,7 @@
 #define Teensy Serial
 
 /* comment or uncomment based on mode to work with: */
-//#define RANDOM_DATA_MODE
-#define SERIAL_MODE
+// #define RANDOM_DATA_MODE
 
 const char* SSID        = WIFI_SSID;
 const char* PASSWORD    = WIFI_PASSWORD;
@@ -45,11 +44,9 @@ void sendData() {
       payload = generateRandomData();
       Serial.print("Generated payload: ");
       Serial.println(payload);
+      delay(1000);
 #else
-      payload = readFromSerial();
-      if(payload == ""){
-        payload="I have NOTHING!";
-      }
+      payload = readFromSerial();      
 #endif
     if(payload == ""){
       return;

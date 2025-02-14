@@ -7,7 +7,7 @@
 #include <WebSocketsClient_Generic.h>
 
 
-
+#define SEND_INTERVAL 1000
 
 ESP8266WiFiMulti WiFiMulti;
 WebSocketsClient webSocket;

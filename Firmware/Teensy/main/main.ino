@@ -8,25 +8,52 @@
 #define INA_219_ADDRESS 0x40
 
 #define GPSSerial Serial1
-#define ESP_WIFI_SEND_MODULE Serial2
+/* 
+not a typo
+esp module is connected to the Tx pin 2 of the teensy
+the pico is connected to the Rx pin 2 of the teensy
+*/
+#define ESP_WIFI_SEND_MODULE Serial2 
+#define PICO_RPM_READ_MODULE Serial2 
 
+#define CLOCK_TO_PICO 4
+#define PICO_INTERRYPT_REQUEST 5
 
+bool system_clock = true;
 
 Adafruit_BMP3XX bmp;
 Adafruit_INA219 ina219(INA_219_ADDRESS);
 Adafruit_GPS GPS(&GPSSerial);
 
 uint32_t timer = millis();
+// this tells us the teensy is alive
+bool led_status = true;
+
+String RPM_data = "";
+
+void recieve_rpm_data(){
+  RPM_data ="";
+  if(PICO_RPM_READ_MODULE.available()){
+    RPM_data = PICO_RPM_READ_MODULE.readStringUntil('|');
+  }
+  // Serial.println(RPM_data);
+}
 
 void setup() {
   // put your setup code here, to run once:
   Serial.begin(9600);
   ESP_WIFI_SEND_MODULE.begin(115200);
+  PICO_RPM_READ_MODULE.begin(115200);
+  pinMode(LED_BUILTIN, OUTPUT);
+  pinMode(CLOCK_TO_PICO, OUTPUT);
+
   bmp_388_setup();
   ina_219_setup();
   setup_rtc();
   gps_setup();
 
+  attachInterrupt(digitalPinToInterrupt(PICO_INTERRYPT_REQUEST), recieve_rpm_data, CHANGE);
+  delay(2000);
 }
 
 void loop() {
@@ -35,7 +62,8 @@ void loop() {
   if (millis() - timer > 1000) {
     timer = millis(); 
     test();
-
+    digitalWrite(LED_BUILTIN, led_status);
+    led_status = !led_status;
   }
 }
 
@@ -70,6 +98,7 @@ void gps_read(){
 }
 
 void test(){
+  generate_clock();
   bmp.performReading();
   String GPS_LAT = GPS.lat;
   String GPS_LON = GPS.lon;
@@ -80,6 +109,7 @@ void test(){
     GPS_LON = "W";
   }
   String  jsonData= "[" 
+              + RPM_data + ", "
               + String(bmp.temperature) + ", "
               + String(bmp.pressure) + ", "
               + String(ina219.getBusVoltage_V()) +", \""
@@ -93,4 +123,14 @@ void test(){
 
   Serial.println(jsonData); 
   ESP_WIFI_SEND_MODULE.println(jsonData); 
+}
+
+void generate_clock(){
+    if (system_clock){
+      digitalWrite(CLOCK_TO_PICO, HIGH);
+    }
+    else{
+      digitalWrite(CLOCK_TO_PICO, LOW);
+    }
+    system_clock = !system_clock;
 }
