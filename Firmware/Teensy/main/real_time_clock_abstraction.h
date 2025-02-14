@@ -14,7 +14,9 @@ String get_time();
 String digitalClockDisplay();
 time_t getTeensy3Time();
 unsigned long processSyncMessage();
-String getDigits(int digits, bool is_hour);
+String getDigits(int digits);
+String getMonth(int month_num);
+String getSessionTimeStamp();
 
 #endif // REAL_TIME_CLOCK_ABSTRACTION_H
 
