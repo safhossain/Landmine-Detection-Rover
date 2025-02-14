@@ -1,2 +1,4 @@
 /Backend/Nodejs_Server_getting_data_from_teensy/node_modules
 Firmware/ESP_Wifi_Modules/esp01_driving_module/config.h
+Backend/ESP_to_node_server/.env
+/node_modules

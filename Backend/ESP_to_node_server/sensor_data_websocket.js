@@ -9,15 +9,17 @@ const web_socket_server = new WebSocket.Server({ port: PORT });
 web_socket_server.on('connection', (web_socket) => {
   console.log('New client connected!!.');
   web_socket.on('message', (message) => {    
-    
+    let successfully_received;
     let jsonMessage;
     try{
+      successfully_received = true;
       jsonMessage = JSON.parse(message.toString());
-      updateAndPrintErrors(0);
+      updateAndPrintErrors(successfully_received);
     }
     catch(error){
+      successfully_received = false;
       console.error('WebSocket error:', error);
-      updateAndPrintErrors(1);
+      updateAndPrintErrors(successfully_received);
       return;
     }
     console.log('Received data:', jsonMessage);
