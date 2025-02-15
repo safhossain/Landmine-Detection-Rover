@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        * {
+          box-sizing: border-box;
+        }
+        
+        .column {
+          float: left;
+          width: 50%;
+          padding: 5px;
+        }
+        .column2 {
+          float: left;
+          width: 100%;
+          padding: 5px;
+        }
+        
+        /* Clearfix (clear floats) */
+        .row::after {
+          content: "";
+          clear: both;
+          display: table;
+        }
+        
+        /* Responsive layout - makes the three columns stack on top of each other instead of next to each other */
+        @media screen and (max-width: 450px) {
+          .column {
+            width: 100%;
+          }
+          .column2 {
+            width: 100%;
+          }
+        }
+        </style>
+<center><title>Landmine Detection Bot</title></center>
+</head>
+
+<body>
+
+<center><h1>Landmine Detection Bot</h1></center>
+
+<h2>Current Objective: Traverse the terrain and find mines</h2>
+
+<div class="row">
+    <div class="column">
+        <center><td><a>Current POV:</a></td></center>
+      <img src="resources/robot-pov.jpg" alt="POV" style="width:100%">
+    </div>
+    <div class="column">
+        <center><td><a>Thermal Vidfeed:</a></td></center>
+        <img src="resources/thermal-vision.jpg" alt="Vision" style="width:100%">
+    </div>
+  </div>
+  
+
+<center>
+<table border = "1">
+    <tr>
+    <td colspan = "3"><center>Camera Options<center></td>
+    </tr>
+    <tr>
+    <td><ul>
+        <li>Zoom Level: 43%</li>
+        <li>- Zoom Camera +</li>
+        </td>
+    <td><ul>
+        <li>Camera FOV: Default</li>
+        <li>L Pan Camera R</li>
+        </td>
+    <td><ul>
+        <li>Camera Tilt: 180 Degrees</li>
+        <li>L Tilt Camera R</li>
+    </td>    
+    </tr>
+</table>
+</center>
+
+<center>
+<table border = "1">
+    <tr>
+    <td>Robot Status</td>
+    </tr>
+    <tr>
+    <td><ul>
+        <li>Battery Power: 96%</li>
+        <li>Signal Strength: Excellent</li>
+        <li>Current Temperature: 22.39 Degrees Celsius</li>
+        <li>Air Pressure: 99445.45</li>
+        <li>RPM: 260</li>
+        <li>Time: 23:41:40 EST</li>
+        <li>GPS Latitude: 4351.3921N</li>
+        <li>GPS Latitude: 7920.6304W</li>
+        </td>
+    </tr>
+</table>
+</center>
+
+<center>
+<div class="row">
+    <div class="column2">
+        <center><p>Detected Mines:</p></center>
+        <img src="resources/mine-found.jpg" alt="Found" style="width:65%">
+    </div>
+    </div>
+</center>
+
+<td><a href = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"> Settings</a></td>
+<td><a href = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"> Command History</a></td>
+</body>
+</html>
