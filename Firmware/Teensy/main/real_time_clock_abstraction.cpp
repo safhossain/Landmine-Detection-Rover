@@ -48,18 +48,43 @@ unsigned long processSyncMessage() {
 
 // Display digital clock in Serial Monitor
 String digitalClockDisplay() {
-    return getDigits(hour(), true) + getDigits(minute(), false) + getDigits(second(), false);
+    return getDigits(hour()) + ":" + getDigits(minute()) + ":" + getDigits(second());
 }
 
 // Print utility for leading zeros and colon
-String getDigits(int digits, bool is_hour) {
+String getDigits(int digits) {
     String time;
-    if (!is_hour){
-      time += ":";      
-  }
     if (digits < 10) {
         time += "0";      
     }
     time += String(digits);
   return time;
+}
+
+String getSessionTimeStamp(){
+  String time_stamp = String(year()) 
+                      + "-" + getMonth(month())
+                      + "-" + getDigits(day())
+                      + "-" + digitalClockDisplay();
+  
+  return time_stamp;
+}
+
+
+String getMonth(int month_num){
+  switch (month_num) {
+        case 1: return "Jan";
+        case 2: return "Feb";
+        case 3: return "Mar";
+        case 4: return "Apr";
+        case 5: return "May";
+        case 6: return "Jun";
+        case 7: return "Jul";
+        case 8: return "Aug";
+        case 9: return "Sep";
+        case 10: return "Oct";
+        case 11: return "Nov";
+        case 12: return "Dec";
+        default: return "Invalid";
+    }
 }

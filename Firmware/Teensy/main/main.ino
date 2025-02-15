@@ -19,7 +19,6 @@ the pico is connected to the Rx pin 2 of the teensy
 #define CLOCK_TO_PICO 4
 #define PICO_INTERRYPT_REQUEST 5
 
-bool system_clock = true;
 
 Adafruit_BMP3XX bmp;
 Adafruit_INA219 ina219(INA_219_ADDRESS);
@@ -29,7 +28,10 @@ uint32_t timer = millis();
 // this tells us the teensy is alive
 bool led_status = true;
 
+bool system_clock = true;
 String RPM_data = "";
+
+String session_time_stamp;
 
 void recieve_rpm_data(){
   RPM_data ="";
@@ -54,6 +56,7 @@ void setup() {
 
   attachInterrupt(digitalPinToInterrupt(PICO_INTERRYPT_REQUEST), recieve_rpm_data, CHANGE);
   delay(2000);
+  session_time_stamp = getSessionTimeStamp();
 }
 
 void loop() {
@@ -108,7 +111,8 @@ void test(){
   if (GPS_LON != "E" || GPS_LON != "W"){
     GPS_LON = "W";
   }
-  String  jsonData= "[" 
+  String  jsonData= "[\"" 
+              + session_time_stamp + "\", "
               + RPM_data + ", "
               + String(bmp.temperature) + ", "
               + String(bmp.pressure) + ", "
