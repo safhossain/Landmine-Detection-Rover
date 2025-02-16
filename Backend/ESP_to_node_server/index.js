@@ -11,7 +11,6 @@ const mongoose = require("mongoose"); // Import Mongoose
 // environment variables
 const mongo_db_api = process.env.MONGO_DB_API
 const PORT = process.env.PORT || 3002
-
 const app = express();
 app.use(express.json());
 
@@ -28,34 +27,33 @@ const robot_model = mongoose.model('robot', session_data);
 
 async function parse_and_send_json_to_database(request_from_robot){
   parsed_robot_data = {
-    "session_id": request_from_robot["body"][0],
-    "front_right_wheel":parseFloat(request_from_robot["body"][1]),
-    "front_left_wheel":parseFloat(request_from_robot["body"][2]),
-    "back_right_wheel":parseFloat(request_from_robot["body"][3]),
-    "back_left_wheel":parseFloat(request_from_robot["body"][4]),
-    "average_rpm":parseFloat(request_from_robot["body"][5]),
-    "robot_speed":parseFloat(request_from_robot["body"][6]),
-    "temperature":parseFloat(request_from_robot["body"][7]),
-    "pressure":parseFloat(request_from_robot["body"][8]),
-    "battery_voltage":parseFloat(request_from_robot["body"][9]),
-    "time":request_from_robot["body"][10],
-    "gps_latitude":request_from_robot["body"][11],
-    "gps_longitude":request_from_robot["body"][12],
-    "gps_altitude":parseFloat(request_from_robot["body"][13])
+    "front_right_wheel":parseFloat(request_from_robot[1]),
+    "front_left_wheel":parseFloat(request_from_robot[2]),
+    "back_right_wheel":parseFloat(request_from_robot[3]),
+    "back_left_wheel":parseFloat(request_from_robot[4]),
+    "average_rpm":parseFloat(request_from_robot[5]),
+    "robot_speed":parseFloat(request_from_robot[6]),
+    "temperature":parseFloat(request_from_robot[7]),
+    "pressure":parseFloat(request_from_robot[8]),
+    "battery_voltage":parseFloat(request_from_robot[9]),
+    "time":request_from_robot[10],
+    "gps_latitude":request_from_robot[11],
+    "gps_longitude":request_from_robot[12],
+    "gps_altitude":parseFloat(request_from_robot[13])
   }
 
 
-
+  
   try{
     // update the database 
-    const updatedItem = await Item.findOneAndUpdate(
-        {"session_id": request["body"][0]},
+    const updatedItem = await robot_model.findOneAndUpdate(
+        {"session_id": request_from_robot[0]},
         { $push: parsed_robot_data },
         { upsert: true, new: true, setDefaultsOnInsert: true }
       );
   }
   catch(error){
-    console.log(console.error)
+    console.log(error)
   }
 }
 
@@ -69,8 +67,8 @@ app.post('/data', (req, res) => {
   let successfully_received = true;
   console.log('Received data:', req.body);
   updateAndPrintErrors(successfully_received);
-  res.status(200).send('OK');
   parse_and_send_json_to_database(req.body);
+  res.status(200).send('OK');
 
 });
 
