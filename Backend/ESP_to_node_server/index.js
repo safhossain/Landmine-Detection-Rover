@@ -6,11 +6,14 @@ require("dotenv").config();           // Import environment variables
 const cors = require("cors");         // Import Cross Origin Resource Sharing.
 const express = require('express');   // Import Express
 const mongoose = require("mongoose"); // Import Mongoose
+const {DateTime} = require("luxon")   // Import Luxon.js for Time Stamping
 
 
 // environment variables
 const mongo_db_api = process.env.MONGO_DB_API
 const PORT = process.env.PORT || 3002
+const now = DateTime.now()
+now.toFormat('yyyy-LLL-dd-HHmm')
 
 const app = express();
 app.use(express.json());
@@ -23,7 +26,9 @@ app.use(cors(cors_options));
 mongoose.connect(mongo_db_api); 
 const robot_model = mongoose.model('robot', session_data);
 
-
+function create_session_in_database(){
+  
+}
 
 
 async function parse_and_send_json_to_database(request_from_robot){
