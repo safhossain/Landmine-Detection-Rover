@@ -26,9 +26,22 @@ app.use(cors(cors_options));
 mongoose.connect(mongo_db_api); 
 const robot_model = mongoose.model('robot', session_data);
 
-function create_session_in_database(){
-  
+function generate_session_id() {
+  return DateTime.now().toFormat("yyyy-MMM-dd-HHmm");
 }
+
+async function create_session_in_database(session_id) {
+  const session_id = generate_session_id();
+  try {
+    const newSession = new robot_model({ session_id });
+    await newSession.save();
+    console.log(`New session created with ID: ${session_id}`);
+    return newSession;
+  } catch (error) {
+    console.error('Error creating session:', error);
+  }
+}
+
 
 
 async function parse_and_send_json_to_database(request_from_robot){
