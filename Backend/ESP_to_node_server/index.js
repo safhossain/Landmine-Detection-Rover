@@ -114,15 +114,15 @@ app.post('/data', (req, res) => {
 });
 
 // This endpoint receives POST requests at /data
-app.post('/data', (req, res) => {
-  let successfully_received = true;
-  console.log('Received mine data:', req.body);
-  updateAndPrintErrors(successfully_received);
-  create_session_in_database(req.body);
-  parse_mine_to_database(req.body);
-  res.status(200).send('OK');
+// app.post('/data', (req, res) => {
+//   let successfully_received = true;
+//   console.log('Received mine data:', req.body);
+//   updateAndPrintErrors(successfully_received);
+//   create_session_in_database(req.body);
+//   parse_mine_to_database(req.body);
+//   res.status(200).send('OK');
 
-});
+// });
 
 app.use((err, req, res, next) => {
   let successfully_received = false;

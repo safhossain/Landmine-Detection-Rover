@@ -25,7 +25,12 @@ void setup() {
   
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
-    Serial.print(".");
+    Serial.print("Connecting to (");
+    Serial.print(SSID);
+    Serial.print(", ");
+    Serial.print(PASSWORD);
+    Serial.print(")");
+    Serial.print("...\n");
   }
   
   Serial.println("\nWiFi connected!");
