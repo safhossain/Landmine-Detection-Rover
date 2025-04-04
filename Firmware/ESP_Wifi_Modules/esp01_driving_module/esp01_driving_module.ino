@@ -6,12 +6,12 @@
 #include <ESP8266WiFiMulti.h>
 #include <WebSocketsClient_Generic.h>
 
+#define WS_SERVER SERVER_IP
+#define WS_PORT SERVER_PORT
 
 ESP8266WiFiMulti WiFiMulti;
 WebSocketsClient webSocket;
 
-#define WS_SERVER SERVER_IP
-#define WS_PORT SERVER_PORT
 
 // Motor control pin definitions
 #define FRONT_RIGHT_PINS_FWRD 12
@@ -52,7 +52,8 @@ void webSocketEvent(const WStype_t& type, uint8_t* payload, const size_t& length
         // send message to server when Connected
         // i want it to identify itself when it does so smth like {status:connected, id:rover_driving_module}
         // i have its own ip here but thats useless for now
-        webSocket.sendTXT("{\"status\":\"Connected\", \"IP\":\"" + WiFi.localIP().toString() + "\"}");
+        webSocket.sendTXT("{\"status\":\"Connected\", \"id\":\"rover\", \"type\": \"register\"}");
+
       break;
 
     case WStype_TEXT:
