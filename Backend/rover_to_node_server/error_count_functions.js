@@ -29,3 +29,5 @@ function updateAndPrintErrors(is_message_received_successfully){
 
 
 module.exports = updateAndPrintErrors;  // Export function
+module.exports = printCountStats;
+module.exports = updateCountStats;

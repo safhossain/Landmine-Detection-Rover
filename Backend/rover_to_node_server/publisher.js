@@ -2,28 +2,29 @@ require("dotenv").config();
 const amqp = require('amqplib');
 const express = require('express');
 const updateAndPrintErrors = require('./error_count_functions');
+const updateCountStats = require('./error_count_functions');
+const printCountStats = require('./error_count_functions');
 const app = express();
+app.use(express.json());
 const PORT = 3002;
 
-
-
-async function sendMessage(queue, message) {
+async function sendMessage(queue_name, message) {
   const connection = await amqp.connect('amqp://localhost');
   const channel = await connection.createChannel();
-  await channel.assertQueue(queue, { durable: true });
-  channel.sendToQueue(queue, Buffer.from(message));
+  await channel.assertQueue(queue_name, { durable: true });
+  channel.sendToQueue(queue_name, Buffer.from(message));
   console.log(`[>] Sent: ${message}`);
   await channel.close();
   await connection.close();
 }
-
-// This endpoint receives POST requests at /data
 app.post('/data', async (req, res) => {
   console.log('Received data:', req.body);
-  updateCountStats(0);
-  printCountStats();
-  await sendMessage('sensor_data', req.body);
-  res.status(200).send('OK');
+  if(req.body != undefined){
+    updateCountStats(0);
+    printCountStats();
+    await sendMessage('sensor_data', JSON.stringify(req.body));
+    res.status(200).send('OK');
+  }
 });
 
 app.use((err, req, res, next) => {

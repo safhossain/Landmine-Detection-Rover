@@ -14,12 +14,8 @@ const session_data  = require('./robot_database_schema');
 const mine_data     = require('./mine_found_schema');
 const robot_model = mongoose.model('robot', session_data);
 
-
-
-
 async function parse_and_send_json_to_database(request_from_robot) {
   try {
-
     // Ensure time is stored as a valid Date object.
     let parsedTime = new Date(`2025-03-28T${request_from_robot[10]}Z`);
 
@@ -62,6 +58,7 @@ async function parse_and_send_json_to_database(request_from_robot) {
       },
       { upsert: true, new: true, setDefaultsOnInsert: true }
     );
+    console.log("COMMITED TO MONGODB.");
   } catch (error) {
     console.log("Error processing JSON:", error);
   }
@@ -72,9 +69,7 @@ async function startConsumer() {
     const connection = await amqp.connect(RABBITMQ_URL);
     const channel = await connection.createChannel();
 
-    await channel.assertQueue(QUEUE_NAME, {
-      durable: true, // ensures the queue survives broker restarts
-    });
+    await channel.assertQueue(QUEUE_NAME, {durable: true}); // ensures the queue survives broker restarts
 
     console.log(`Waiting for messages in ${QUEUE_NAME}. To exit press CTRL+C`);
 
@@ -82,9 +77,16 @@ async function startConsumer() {
       QUEUE_NAME,
       async (msg) => {
         if (msg !== null) {
-          const messageContent = JSON.parse(msg.content);
+          // try{
+          //   //console.log(msg);
+          //   const messageContent = JSON.parse((msg.content).toString());
+          //   console.log(messageContent);
+          // } catch(e){
+          //   console.log("here bitchass: " + e);
+          // }
+          const messageContent = JSON.parse((msg.content).toString());
           console.log(`[x] Received: ${messageContent}`);
-          parse_and_send_json_to_database(messageContent)
+          parse_and_send_json_to_database(messageContent);
 
           // Acknowledge the message
           channel.ack(msg);
