@@ -17,6 +17,4 @@ const robot_data_schema = new mongoose.Schema({
   gps_altitude: { type: [Number], default: [] }
 });
 
-// const session_data = mongoose.model("session_data", robot_data_schema);
-
 module.exports = robot_data_schema;
