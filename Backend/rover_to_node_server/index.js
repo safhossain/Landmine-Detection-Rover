@@ -1,5 +1,5 @@
 require("dotenv").config();
-
+const updateAndPrintErrors = require('./error_count_functions');
 const express = require('express');
 const app = express();
 const PORT = 3002;
@@ -17,11 +17,6 @@ const session_data  = require('./robot_database_schema');
 const mine_data     = require('./mine_found_schema');
 
 const robot_model = mongoose.model('robot', session_data);
-const mine_model = mongoose.model('mine', mine_data);
-
-let counter = 0;
-let errorCounter = 0;
-let errorRate = 0;
 
 async function parse_and_send_json_to_database(request_from_robot) {
   try {
@@ -85,43 +80,16 @@ app.post('/data', async (req, res) => {
 });
 
 app.use((err, req, res, next) => {
-  updateCountStats(1);
+  let successfully_received = false;
+  updateAndPrintErrors(successfully_received);
   if (err instanceof SyntaxError && 'body' in err) {
     console.error('Bad JSON:', err.message);
-    printCountStats();
     return res.status(400).send({ error: 'Invalid JSON' });
-  }
-  printCountStats();
+  }  
   res.status(500).send({ error: 'Something went wrong' });
 });
 
-app.get('/', (req, res) => {
-  res.send('Server is running. Send a POST to /data to see results.');
-});
 
-app.listen(PORT, () => {
-  console.log(`Server listening on port ${PORT}`);
-});
+app.get('/', (req, res) => {res.send('Server is running. Send a POST to /data to see results.')});
 
-function updateCountStats(x) {
-  switch (x) {
-    case 0:
-      counter++;
-      break;
-    case 1:
-      counter++;
-      errorCounter++;
-      break;
-    default:
-      break;
-  }
-}
-
-function printCountStats() {
-  console.log(`Success Count:\t${counter}`);
-  console.log(`Error Count:\t${errorCounter}`);
-  if ((counter > 0) || (errorCounter > 0)) {
-    errorRate = 100 * errorCounter / (errorCounter + counter);
-  }
-  console.log(`Error Rate:\t${errorRate.toFixed(2)}%`);
-}
+app.listen(PORT, () => {console.log(`Server listening on port ${PORT}`);});
