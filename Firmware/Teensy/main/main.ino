@@ -105,12 +105,13 @@ void test(){
   bmp.performReading();
   String GPS_LAT = GPS.lat;
   String GPS_LON = GPS.lon;
-  if (GPS_LAT != "N" || GPS_LAT != "S"){
-    GPS_LAT = "N";
+  if (GPS_LAT != "N" && GPS_LAT != "S"){
+    GPS_LAT = "N"; //fallback
   }
-  if (GPS_LON != "E" || GPS_LON != "W"){
-    GPS_LON = "W";
-  }
+  if (GPS_LON != "E" && GPS_LON != "W"){
+    GPS_LON = "W"; //fallback
+  }  
+
   String  jsonData= "[\"" 
               + session_time_stamp + "\", "
               + RPM_data + ", "
