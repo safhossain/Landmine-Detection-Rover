@@ -2,3 +2,4 @@
 Firmware/ESP_Wifi_Modules/esp01_driving_module/config.h
 Backend/ESP_to_node_server/.env
 /node_modules
+Backend/rabbitmq_node_subscriber/.env
