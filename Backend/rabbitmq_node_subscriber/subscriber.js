@@ -30,7 +30,7 @@ async function parse_and_send_json_to_database(request_from_robot) {
       temperature: parseFloat(request_from_robot[7]),
       pressure: parseFloat(request_from_robot[8]),
       battery_voltage: parseFloat(request_from_robot[9]),
-      time: request_from_robot[10], // Corrected time format
+      time: parsedTime, // Corrected time format
       gps_latitude: request_from_robot[11].toString(), // Save as string per schema
       gps_longitude: request_from_robot[11].toString(),
       gps_altitude: parseFloat(request_from_robot[13]),
@@ -77,13 +77,6 @@ async function startConsumer() {
       QUEUE_NAME,
       async (msg) => {
         if (msg !== null) {
-          // try{
-          //   //console.log(msg);
-          //   const messageContent = JSON.parse((msg.content).toString());
-          //   console.log(messageContent);
-          // } catch(e){
-          //   console.log("here bitchass: " + e);
-          // }
           const messageContent = JSON.parse((msg.content).toString());
           console.log(`[x] Received: ${messageContent}`);
           parse_and_send_json_to_database(messageContent);
