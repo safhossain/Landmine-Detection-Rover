@@ -1,7 +1,7 @@
 const http = require('http');
 
 const options = {
-  hostname: 'localhost',
+  hostname: 'raspberrypi.local',
   port: 3002,
   path: '/data',
   method: 'POST',
