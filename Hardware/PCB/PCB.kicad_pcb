@@ -589,6 +589,17 @@
 			(solder_mask_margin 0.102)
 			(uuid "e3efd13c-0e5a-4511-b5f1-e199b6f764b7")
 		)
+		(model "C:/Users/aelgo/Desktop/CStone/Hardware/Footprints/B6B-PH-K/B6B-PH-K.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "F.Cu")
@@ -1328,6 +1339,17 @@
 			(solder_mask_margin 0.102)
 			(uuid "c416b6e8-be9f-4fd1-afa8-f25b3cf84410")
 		)
+		(model "C:/Users/aelgo/Desktop/CStone/Hardware/Footprints/B3B-PH-K-R_LF__SN_/B3B-PH-K-R_LF__SN_.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
 	)
 	(footprint "B6B-PH-K:JST_B6B-PH-K"
 		(layer "F.Cu")
@@ -1727,6 +1749,17 @@
 			(solder_mask_margin 0.102)
 			(uuid "411e1c38-f11a-4b1f-944e-be02debb6a2d")
 		)
+		(model "C:/Users/aelgo/Desktop/CStone/Hardware/Footprints/B6B-PH-K/B6B-PH-K.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
 	)
 	(footprint "M20_9990246:GPSPA1616S"
 		(layer "F.Cu")
@@ -1866,7 +1899,7 @@
 		)
 		(fp_arc
 			(start 24 -36.43934)
-			(mid 25.060674 -36.000003)
+			(mid 25.060639 -35.999997)
 			(end 25.5 -34.93934)
 			(stroke
 				(width 0.1)
@@ -2161,6 +2194,17 @@
 			(pintype "unspecified+no_connect")
 			(solder_mask_margin 0.102)
 			(uuid "8a42dd1a-b3a7-4a68-a41b-8657c0cd2dbf")
+		)
+		(model "C:/Users/aelgo/Desktop/CStone/Hardware/Footprints/Adafruit Ultimate GPS.step"
+			(offset
+				(xyz 13.5 18 3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
 		)
 	)
 	(footprint "MountingHole:MountingHole_2.2mm_M2"
@@ -2761,6 +2805,17 @@
 			(solder_mask_margin 0.102)
 			(uuid "2aca193e-1590-4e55-871c-d8d10eabf67d")
 		)
+		(model "C:/Users/aelgo/Desktop/CStone/Hardware/Footprints/B6B-PH-K/B6B-PH-K.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
 	)
 	(footprint "B4B-PH-K-S_LF__SN_:JST_B4B-PH-K-S_LF__SN_"
 		(layer "F.Cu")
@@ -3135,6 +3190,17 @@
 			(pintype "passive")
 			(solder_mask_margin 0.102)
 			(uuid "cdfd7404-2b10-499c-a26e-eea73d0091f5")
+		)
+		(model "C:/Users/aelgo/Desktop/CStone/Hardware/Footprints/B4B-PH-K-S_LF__SN_/B4B-PH-K-S_LF__SN_.step"
+			(offset
+				(xyz -2 0 3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
 		)
 	)
 	(footprint "M20_9990246:BMP390"
@@ -3579,6 +3645,17 @@
 			(pintype "unspecified+no_connect")
 			(solder_mask_margin 0.102)
 			(uuid "f474f3fd-fe63-4c55-abac-42a7101d72b2")
+		)
+		(model "C:/Users/aelgo/Desktop/CStone/Hardware/Footprints/3966 BMP388 QT.step"
+			(offset
+				(xyz 0.25 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
 		)
 	)
 	(footprint "Package_DIP:DIP-16_W7.62mm"
@@ -4342,6 +4419,17 @@
 			(solder_mask_margin 0.102)
 			(uuid "62cd9dfd-64aa-4583-847f-d80ae42885df")
 		)
+		(model "C:/Users/aelgo/Desktop/CStone/Hardware/Footprints/B2B-PH-K-S/B2B-PH-K-S.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
 	)
 	(footprint "B2B-PH-K-S:JST_B2B-PH-K-S"
 		(layer "F.Cu")
@@ -4692,6 +4780,17 @@
 			(pintype "passive")
 			(solder_mask_margin 0.102)
 			(uuid "07b27623-9eea-4eda-9e9d-7e4f09d4f98d")
+		)
+		(model "C:/Users/aelgo/Desktop/CStone/Hardware/Footprints/B2B-PH-K-S/B2B-PH-K-S.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
 		)
 	)
 	(footprint "DEV-15583:MODULE_DEV-15583"
@@ -5381,6 +5480,17 @@
 			(solder_mask_margin 0.102)
 			(uuid "6202ed16-cb2e-41f0-885a-5fc813509c17")
 		)
+		(model "C:/Users/aelgo/Desktop/CStone/Hardware/Footprints/DEV-15583/DEV-15583.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
 	)
 	(footprint "ESP8266-01_ESP-01:XCVR_ESP8266-01_ESP-01"
 		(layer "F.Cu")
@@ -5959,6 +6069,17 @@
 				)
 			)
 		)
+		(model "C:/Users/aelgo/Desktop/CStone/Hardware/Footprints/ESP8266-01_ESP-01/ESP8266-01_ESP-01.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
 	)
 	(footprint "B2B-PH-K-S:JST_B2B-PH-K-S"
 		(layer "F.Cu")
@@ -6287,6 +6408,17 @@
 			(pintype "passive")
 			(solder_mask_margin 0.102)
 			(uuid "50b6d15e-d78b-4264-a9f6-e7c25d2fa2d8")
+		)
+		(model "C:/Users/aelgo/Desktop/CStone/Hardware/Footprints/B2B-PH-K-S/B2B-PH-K-S.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
 		)
 	)
 	(footprint "B3B-PH-K-R_LF__SN_:JST_B3B-PH-K-R_LF__SN_"
@@ -6649,6 +6781,17 @@
 			(pintype "passive")
 			(solder_mask_margin 0.102)
 			(uuid "aff21815-0bb4-4742-b2cb-993799cdc09f")
+		)
+		(model "C:/Users/aelgo/Desktop/CStone/Hardware/Footprints/B3B-PH-K-R_LF__SN_/B3B-PH-K-R_LF__SN_.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
 		)
 	)
 	(footprint "MountingHole:MountingHole_2.2mm_M2"
@@ -7482,6 +7625,17 @@
 			(solder_mask_margin 0.102)
 			(uuid "ccb55ae7-e50e-416d-9ffa-f4dca84b3786")
 		)
+		(model "C:/Users/aelgo/Desktop/CStone/Hardware/Footprints/RASPBERRY_PI_PICO/RASPBERRY_PI_PICO.step"
+			(offset
+				(xyz 0 -1 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
 	)
 	(footprint "B2B-PH-K-S:JST_B2B-PH-K-S"
 		(layer "F.Cu")
@@ -7831,6 +7985,17 @@
 			(pintype "passive")
 			(solder_mask_margin 0.102)
 			(uuid "1ac0f34e-63f0-45a2-be0d-949295c1e1af")
+		)
+		(model "C:/Users/aelgo/Desktop/CStone/Hardware/Footprints/B2B-PH-K-S/B2B-PH-K-S.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
 		)
 	)
 	(footprint "Package_DIP:DIP-16_W7.62mm"
@@ -8754,6 +8919,17 @@
 			(solder_mask_margin 0.102)
 			(uuid "a1f51840-b74b-4d77-92c1-8420b3ec491a")
 		)
+		(model "C:/Users/aelgo/Desktop/CStone/Hardware/Footprints/B6B-PH-K/B6B-PH-K.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
 	)
 	(footprint "M20_9990246:ESP8266"
 		(layer "F.Cu")
@@ -9332,6 +9508,17 @@
 			(pintype "unspecified")
 			(solder_mask_margin 0.102)
 			(uuid "496f56ab-0c2f-4a5d-9176-a8e93341d97d")
+		)
+		(model "C:/Users/aelgo/Desktop/CStone/Hardware/Footprints/WiFi D1 MINI with pins v1.step"
+			(offset
+				(xyz -2 32 4)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 90 0 0)
+			)
 		)
 	)
 	(footprint "Buzzer_Beeper:Buzzer_12x9.5RM7.6"
@@ -10073,6 +10260,17 @@
 			(solder_mask_margin 0.102)
 			(uuid "13a4a7e6-301c-4765-b71c-494fdd986ee9")
 		)
+		(model "C:/Users/aelgo/Desktop/CStone/Hardware/Footprints/ina219/904.step"
+			(offset
+				(xyz 12.5 10 1.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
 	)
 	(footprint "B2B-PH-K-S:JST_B2B-PH-K-S"
 		(layer "F.Cu")
@@ -10423,6 +10621,17 @@
 			(pintype "passive")
 			(solder_mask_margin 0.102)
 			(uuid "c3ccc8e3-db26-4d3a-9e2c-bc10bdee4e6b")
+		)
+		(model "C:/Users/aelgo/Desktop/CStone/Hardware/Footprints/B2B-PH-K-S/B2B-PH-K-S.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
 		)
 	)
 	(footprint "MountingHole:MountingHole_2.2mm_M2"
