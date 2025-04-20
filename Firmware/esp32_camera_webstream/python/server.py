@@ -4,7 +4,7 @@ from fastapi import FastAPI, WebSocket
 from fastapi.responses import StreamingResponse
 from PIL import Image, UnidentifiedImageError
 import uvicorn
-from json import loads
+import json
 
 from thermal_helper_functions import create_thermal_image
 
@@ -63,15 +63,19 @@ async def index_thermal():
 async def websocket_endpoint(websocket: WebSocket):
     global thermal_image_data
     await websocket.accept()
-    while True:
-        try:
-            data = await websocket.receive()
-            data = loads(data.get('text'))
-            print("got it hehe :3")
-            if data:
-                thermal_image_data = data
-        except Exception as e:
-            pass
+    try:
+        while True:
+                data = await websocket.receive()
+                try:
+                    data = json.loads(data.get('text'))
+                except json.JSONDecodeError:
+                    print("incomplete frame")
+                    continue
+                print("got it hehe :3")
+                if data:
+                    thermal_image_data = data
+    except Exception as e:
+        pass
 
 # WebSocket endpoint to receive images
 @app.websocket("/")
