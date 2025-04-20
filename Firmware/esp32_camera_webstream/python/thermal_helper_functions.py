@@ -1,7 +1,8 @@
 import math
 from PIL import Image
+from io import BytesIO
 
-FILENAME = "mlx.jpg"
+# FILENAME = "mlx.jpg"
 
 MINTEMP = 25.0  # low range of the sensor (deg C)
 MAXTEMP = 45.0  # high range of the sensor (deg C)
@@ -43,20 +44,25 @@ def gradient(x, width, cmap, spread=1):
     return r, g, b
 
 
-for i in range(COLORDEPTH):
-    colormap[i] = gradient(i, COLORDEPTH, heatmap)
+
+def create_thermal_image(frame):
+  for i in range(COLORDEPTH):
+      colormap[i] = gradient(i, COLORDEPTH, heatmap)
 
 
-# create the image
-pixels = [0] * 768
-for i, pixel in enumerate(frame):
-    coloridx = map_value(pixel, MINTEMP, MAXTEMP, 0, COLORDEPTH - 1)
-    coloridx = int(constrain(coloridx, 0, COLORDEPTH - 1))
-    pixels[i] = colormap[coloridx]
+  # create the image
+  pixels = [0] * 768
+  for i, pixel in enumerate(frame):
+      coloridx = map_value(pixel, MINTEMP, MAXTEMP, 0, COLORDEPTH - 1)
+      coloridx = int(constrain(coloridx, 0, COLORDEPTH - 1))
+      pixels[i] = colormap[coloridx]
 
-# save to file
-img = Image.new("RGB", (32, 24))
-img.putdata(pixels)
-img = img.transpose(Image.FLIP_TOP_BOTTOM)
-img = img.resize((32 * INTERPOLATE, 24 * INTERPOLATE), Image.BICUBIC)
-img.save("ir.jpg")
+  # save to file
+  img = Image.new("RGB", (32, 24))
+  img.putdata(pixels)
+  img = img.transpose(Image.FLIP_TOP_BOTTOM)
+  img = img.resize((32 * INTERPOLATE, 24 * INTERPOLATE), Image.BICUBIC)
+  # img.save("ir.jpg")
+  buf = BytesIO()
+  img.save(buf, format="JPEG")
+  return buf.getvalue()
