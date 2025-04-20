@@ -8,19 +8,29 @@
 
 ESP8266WiFiMulti WiFiMulti;
 WebSocketsClient webSocket;
+unsigned long lastFrameTime = 0;
+const unsigned long frameInterval = 1000 / 32;  // ~62ms for 16Hz
 
 
-#define WS_SERVER           "192.168.1.147"
+#define WS_SERVER           "192.168.12.5"
 #define WS_PORT             3001
 
 bool alreadyConnected = false;
 Adafruit_MLX90640 mlx;
 float frame[32*24];
 
+bool getFrameWithRetry() {
+  for (int attempts = 0; attempts < 3; attempts++) {
+    if (mlx.getFrame(frame) == 0) return true;
+    delay(5);
+  }
+  return false;
+}
+
+
 void sendTXTMessage(){
-  delay(64);
-  if (mlx.getFrame(frame) != 0) {
-    Serial.println("Failed");
+  if (!getFrameWithRetry()) {
+    Serial.println("Failed to get frame after retries");
   }else{
     Serial.println();
       String raw_json = "[";
@@ -96,22 +106,9 @@ void webSocketEvent(const WStype_t& type, uint8_t * payload, const size_t& lengt
 void setup(){
   // Serial.begin(921600);
   Serial.begin(115200);
-  Serial.println("Adafruit MLX90640 Simple Test");
-  if (! mlx.begin(MLX90640_I2CADDR_DEFAULT, &Wire)) {
-    Serial.println("MLX90640 not found!");
-    while (1) delay(10);
-  }
-  Wire.setClock(1000000);
-
-  mlx.setMode(MLX90640_CHESS);
-  mlx.setResolution(MLX90640_ADC_18BIT);
-  mlx.setRefreshRate(MLX90640_16_HZ);
-
-  delay(200);
-
   Serial.print("\nStart ESP8266_WebSocketClient on ");
 
-  WiFiMulti.addAP("AHMAD", "Gohary");
+  WiFiMulti.addAP("AHMAD", "Goharyyy");
 
   while (WiFiMulti.run() != WL_CONNECTED){
     Serial.print(".");
@@ -139,9 +136,25 @@ void setup(){
 
   Serial.print("Connected to WebSockets Server @ IP address: ");
   Serial.println(WS_SERVER);
-}
 
-void loop(){
+
+    Serial.println("Adafruit MLX90640 Simple Test");
+  if (! mlx.begin(MLX90640_I2CADDR_DEFAULT, &Wire)) {
+    Serial.println("MLX90640 not found!");
+    while (1) delay(10);
+  }
+  Wire.setClock(1000000);
+
+  mlx.setMode(MLX90640_CHESS);
+  mlx.setResolution(MLX90640_ADC_18BIT);
+  mlx.setRefreshRate(MLX90640_16_HZ);
+}
+void loop() {
   webSocket.loop();
-  sendTXTMessage();
+
+  unsigned long now = millis();
+  if (now - lastFrameTime >= frameInterval) {
+    sendTXTMessage();
+    lastFrameTime = now;
+  }
 }

@@ -6,7 +6,7 @@ from PIL import Image, UnidentifiedImageError
 import uvicorn
 from json import loads
 
-from test import create_thermal_image
+from thermal_helper_functions import create_thermal_image
 
 app = FastAPI()
 image_data = None
