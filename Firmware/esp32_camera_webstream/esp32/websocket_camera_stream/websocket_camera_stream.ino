@@ -29,10 +29,10 @@
 
 
 
-const char* ssid     = "AHMAD"; // CHANGE HERE
-const char* password = "Goharyyy"; // CHANGE HERE
+const char* ssid     = "capstone"; // CHANGE HERE
+const char* password = "safwan12"; // CHANGE HERE
 
-const char* websockets_server_host = "192.168.137.1"; //CHANGE HERE
+const char* websockets_server_host = "192.168.107.242"; //CHANGE HERE
 const uint16_t websockets_server_port = 3001; // OPTIONAL CHANGE
 
 camera_fb_t * fb = NULL;
@@ -95,15 +95,26 @@ esp_err_t init_wifi() {
   Serial.println("Wifi init ");
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
-    Serial.print(".");
+    Serial.print("Connecting to (");
+    Serial.print(ssid);
+    Serial.print(", ");
+    Serial.print(password);
+    Serial.print(")");
+    Serial.print("...");
   }
   Serial.println("");
   Serial.println("WiFi OK");
-  Serial.println("connecting to WS: ");
+  Serial.print("Connecting to WebSocket(");
+  Serial.print("IP@ ");
+  Serial.print(websockets_server_host);
+  Serial.print(": ");
+  Serial.print(websockets_server_port);
+  Serial.println(")");
   client.onMessage(onMessageCallback);
   bool connected = client.connect(websockets_server_host, websockets_server_port, "/");
   if (!connected) {
     Serial.println("WS connect failed!");
+    Serial.print("ESP-32 CAM LOCAL IP: ");69
     Serial.println(WiFi.localIP());
     state = 3;
     return ESP_FAIL;
@@ -140,8 +151,13 @@ void loop() {
     Serial.println("image sent");
     esp_camera_fb_return(fb);
     client.poll();
-  }else{
+  } else{
     client.connect(websockets_server_host, websockets_server_port, "/"); 
-    Serial.println("here");
+    Serial.print("sending to WebSocket(");
+    Serial.print("IP@ ");
+    Serial.print(websockets_server_host);
+    Serial.print(": ");
+    Serial.print(websockets_server_port);
+    Serial.println(")");
   }
 }

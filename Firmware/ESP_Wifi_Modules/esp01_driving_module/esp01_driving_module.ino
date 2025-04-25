@@ -14,14 +14,14 @@ WebSocketsClient webSocket;
 
 
 // Motor control pin definitions
-#define FRONT_RIGHT_PINS_FWRD 12
-#define FRONT_RIGHT_PINS_BWRD 13
-#define FRONT_LEFT_PINS_FWRD 16
-#define FRONT_LEFT_PINS_BWRD 14
-#define BACK_LEFT_PINS_FWRD 1
-#define BACK_LEFT_PINS_BWRD 3
-#define BACK_RIGHT_PINS_FWRD 4
-#define BACK_RIGHT_PINS_BWRD 5
+#define BACK_RIGHT_PINS_FWRD 12
+#define BACK_RIGHT_PINS_BWRD 13
+#define BACK_LEFT_PINS_FWRD 2
+#define BACK_LEFT_PINS_BWRD 15
+#define FRONT_LEFT_PINS_FWRD 3
+#define FRONT_LEFT_PINS_BWRD 1
+#define FRONT_RIGHT_PINS_FWRD 14
+#define FRONT_RIGHT_PINS_BWRD 16
 
 
 // Array of motor pins

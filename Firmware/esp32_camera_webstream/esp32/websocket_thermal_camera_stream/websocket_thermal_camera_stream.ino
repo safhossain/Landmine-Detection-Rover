@@ -11,8 +11,7 @@ WebSocketsClient webSocket;
 unsigned long lastFrameTime = 0;
 const unsigned long frameInterval = 1000 / 32;  // ~62ms for 16Hz
 
-
-#define WS_SERVER           "192.168.12.5"
+#define WS_SERVER           "192.168.107.242"
 #define WS_PORT             3001
 
 bool alreadyConnected = false;
@@ -103,15 +102,23 @@ void webSocketEvent(const WStype_t& type, uint8_t * payload, const size_t& lengt
   }
 }
 
+const char* ssid     = "capstone"; // CHANGE HERE
+const char* password = "safwan12"; // CHANGE HERE
+
 void setup(){
   // Serial.begin(921600);
   Serial.begin(115200);
   Serial.print("\nStart ESP8266_WebSocketClient on ");
 
-  WiFiMulti.addAP("AHMAD", "Goharyyy");
+  WiFiMulti.addAP(ssid, password);
 
   while (WiFiMulti.run() != WL_CONNECTED){
-    Serial.print(".");
+    Serial.print("Connecting to (");
+    Serial.print(ssid);
+    Serial.print(", ");
+    Serial.print(password);
+    Serial.print(")");
+    Serial.print("...");
     delay(100);
   }
 
