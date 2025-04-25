@@ -51,10 +51,9 @@ export default {
   <div class="card-body">
     <!--  items-center text-center -->
     <h2 class="card-title">Live Camera Feed</h2>
-    <div class="stream-placeholder bg-dark text-white" id="holder" v-if="showLabel"></div>
+    <div class="stream-placeholder bg-dark text-white" id="holder" v-if="showLabel"> </div>
     <video id="video" autoplay class="feed"></video>
     <Button class="streambutton" v-on:click="toggleState();">{{streamButton}}</Button>
-
     </div>
   </div>
 
