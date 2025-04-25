@@ -1,5 +1,7 @@
 const http = require('http');
 
+const sessionId = new Date().toISOString();
+
 const options = {
   hostname: 'raspberrypi.local',
   port: 3002,
@@ -27,9 +29,8 @@ function getCurrentTimeString() {
 }
 
 // Generate sensor data array with 14 elements
-function generateSensorData() {
+function generateSensorData(sessionId) {
   // Use a unique timestamp string as the sessionId
-  const sessionId = new Date().toISOString();
   
   // Sensor readings (indices 1 to 13)
   const frontRightRpm = getRandomInt(1000, 3000);
@@ -69,7 +70,7 @@ function generateSensorData() {
 }
 
 function sendSensorData() {
-  const payload = JSON.stringify(generateSensorData());
+  const payload = JSON.stringify(generateSensorData(sessionId));
 
   const req = http.request(options, res => {
     let data = '';
