@@ -1,0 +1,26 @@
+{
+  // map the buttons of the controller to pygame identifier
+  "cross": 0,
+  "circle": 1,
+  "square": 2,
+  "triangle": 3,
+  "L3_click": 7,
+  "R3_click": 8,
+  "L1": 9,
+  "R1": 10,
+  "dpad_up": 11,
+  "dpad_down": 12,
+  "dpad_left": 13,
+  "dpad_right": 14,
+
+  // map the analog buttons/joysticks (R2, R3, L2) of the controller to pygame identifier
+  // L3 is not used
+  "L2": 4,
+  "R2": 5,
+  "L3_x": 0,
+  "L3_y": 1,
+
+  // These are the threshold for the analog values of the joystick for for the controller to detect movement
+  "X_AXIS_THRESHOLD": 0.13,
+  "Y_AXIS_THRESHOLD": 0.08
+}
